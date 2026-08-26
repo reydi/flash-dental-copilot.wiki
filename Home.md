@@ -1,1 +1,21 @@
-Welcome to the flash-dental-copilot wiki!
+# Flash Dental Copilot — Documentation
+
+A **grounded, computed decision copilot** over a messy, document-scattered after-sales operation. It turns years of scattered records — scanned invoices, service logs, spreadsheets — into answers a manager, technician, or C-level can ask for in plain language, on their phone.
+
+The guiding principle:
+
+> **Compute what we can prove, retrieve-and-cite what we can't, and abstain rather than invent.**
+
+## Pages
+
+- **[[Architecture]]** — how a raw document becomes an answer on screen (the two phases, the two engines).
+- **[[FAQ]]** — the technical decisions and trade-offs, answered head-on.
+- **[[Glossary]]** — the concepts in one place (BM25, embeddings, hybrid retrieval, grounding, eval).
+
+## At a glance
+
+- **Two phases** — an offline **ingest / build** path, and an online **serve** path.
+- **Two engines at serve time** — deterministic **compute** over structured tables (numbers / KPIs), and **hybrid retrieval** over a semantic index (fuzzy text).
+- **Grounded or silent** — every answer is cited to a source, or the system abstains: *"not in our records."*
+- **Measured** — retrieval quality is tracked with a labeled eval set (recall@k, nDCG), so every change is provably better, not vibes.
+- **Read model** — the copilot only ever *reads*; all data hygiene lives in a separate, gated write path, so every number stays reproducible and auditable.
