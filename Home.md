@@ -8,9 +8,18 @@ The guiding principle:
 
 ## Pages
 
+**Start here**
 - **[[Architecture]]** — how a raw document becomes an answer on screen (the two phases, the two engines).
-- **[[FAQ]]** — the technical decisions and trade-offs, answered head-on.
-- **[[Glossary]]** — the concepts in one place (BM25, embeddings, hybrid retrieval, grounding, eval).
+- **[[FAQ]]** — the technical decisions and trade-offs, answered head-on (retrieval · data · production · strategy).
+
+**Deep dives**
+- **[[Retrieval]]** — the retrieval ladder: BM25 → embeddings → hybrid + RRF → reranking → HNSW.
+- **[[Evaluation]]** — how we *prove* it works: labeled sets, recall@k / nDCG, threshold calibration.
+- **[[Data-Pipeline]]** — ingestion & entity resolution: OCR → two outputs, dedup, provenance.
+- **[[Production-and-Scale]]** — latency, cost, scaling, multi-tenancy, security, data residency.
+
+**Reference**
+- **[[Glossary]]** — every concept in one place.
 
 ## At a glance
 

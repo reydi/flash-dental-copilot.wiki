@@ -1,57 +1,86 @@
 # FAQ — Technical decisions & trade-offs
 
-### Why lexical (BM25) *and* semantic (embeddings) — not just embeddings for everything?
+Grouped: **[Retrieval & answering](#retrieval--answering)** · **[Data & ingestion](#data--ingestion)** · **[Production, scale & security](#production-scale--security)** · **[Strategy](#strategy)**
 
+---
+
+## Retrieval & answering
+
+### Why lexical (BM25) *and* semantic (embeddings) — not just embeddings?
 They catch different things, so we run **both** and fuse (**hybrid search**):
+- **BM25** is precise on **exact tokens** — serial numbers, invoice IDs, product codes, names. Embeddings *smear* these (`FD-1042` and `FD-1043` look similar by meaning).
+- **Embeddings** win when the user's words **differ** from the document's — paraphrase, synonyms.
 
-- **BM25** is precise on **exact tokens** — serial numbers, invoice IDs, product codes, names. Embeddings *smear* these: they match by meaning, so `FD-1042` and `FD-1043` look similar.
-- **Embeddings** win when the user's words **differ** from the document's — paraphrase, synonyms, meaning.
-
-You don't choose one — embeddings miss exact IDs, BM25 misses paraphrases. Fusing them (e.g. with **RRF**) gets both.
+You don't choose one — embeddings miss exact IDs, BM25 misses paraphrases. Fusing them (e.g. **RRF**) gets both. See **[[Retrieval]]**.
 
 ### How is a typed question turned into a *computed* answer?
+A **router** classifies the question as **number** vs **text**. The number branch does **not** use vector search — it runs **deterministic functions / SQL** over structured tables. Keyword-routed functions today; **LLM text-to-SQL** (schema-aware, read-only, validated) at scale.
 
-A **router** runs first and classifies the question as **number** vs **text**. The number branch does **not** use vector search — it runs **deterministic functions / SQL** over the structured tables. In this project the router is keyword-based → precoded functions; at scale it becomes **LLM text-to-SQL** (schema-aware, read-only, and validated before execution).
-
-### How is the abstain threshold chosen — and what happens if the embedding model changes?
-
-The threshold's job is to separate *should-answer* from *should-abstain*. To calibrate it:
-
-1. Label a set of questions — **both** should-answer and should-abstain.
-2. Run the retriever, record the top score for each → two score **distributions**.
-3. **Sweep** the threshold; at each value measure **precision** and **recall**; pick the operating point that matches the risk tolerance.
-
-For a decision system, *a confident wrong answer is worse than an honest abstain*, so we **bias toward precision** (a higher threshold). If the embedding model changes, cosine scores land on a **different distribution**, so the old number is meaningless — you **re-run the same sweep** and land on a new one. **The method transfers; the number doesn't.**
+### How is the abstain threshold chosen, and what if the embedding model changes?
+Label questions (should-answer **and** should-abstain), run the retriever, look at the two score **distributions**, and **sweep** the threshold measuring **precision/recall** — pick the operating point by risk tolerance. For a decision system we bias to **precision** (higher threshold): a confident wrong answer is worse than an honest abstain. Swap the embedding model → scores land on a **different distribution** → re-run the sweep. **The method transfers; the number doesn't.** See **[[Evaluation]]**.
 
 ### How do you know the retrieval is any good? Prove it.
-
-A **labeled test set** — questions paired with their known-correct documents — measured with:
-
-- **Recall@k** — is the right document anywhere in the top-k? (e.g. `recall@5 = 0.9`)
-- **nDCG** — is it near the **top**, not just present? (rewards rank)
-
-When the retrieval logic changes, re-run and watch the metric move. That makes every change **provable, not vibes.**
+A **labeled test set** measured with **recall@k** (is the right doc in the top-k?) and **nDCG** (is it near the top?). Change the retriever, re-run, watch the metric move — **provable, not vibes.**
 
 ### What happens when the data genuinely can't answer a question?
+Compute finds no match → falls through; retrieve's best document is **below the abstain threshold** → the system **abstains** ("not in our records"). It refuses to invent, and **logs the miss as a data gap** feeding the ingestion backlog — a failure becomes a signal. A daily/weekly **answer rate** tracks it.
 
-The compute path finds no match and falls through; the retrieve path's best document lands **below the abstain threshold** → the system **abstains**: *"not in our records — I don't have a grounded answer for that."* It refuses to invent. The miss is **logged as a data gap**, which feeds the ingestion backlog — so a failure becomes a signal that improves the system. A daily / weekly **answer rate** tracks this over time.
+### How do you chunk documents for the index?
+Chunking decides retrieval quality more than almost anything. A service log is small and self-contained (one chunk); a long manual is split by **section / semantic boundary** with a little **overlap** so a fact isn't cut in half. Each chunk carries **metadata** (source, serial, date) for filtered retrieval and citation.
+
+### When would you add a reranker?
+When recall is fine but ranking isn't — the right doc is retrieved but not at the top. Retrieve ~50–100 cheaply (BM25 + embeddings), then a **cross-encoder** re-reads each *query+doc pair together* and reorders. Slow but precise → retrieve wide, rerank narrow. Biggest single quality jump past hybrid. See **[[Retrieval]]**.
+
+### Where does the LLM actually add value — vs the deterministic parts?
+Not for numbers (computed by code) and not for facts (retrieved + cited). The LLM earns its place in three spots: **extraction** of messy fields from scans, **query understanding** (text-to-SQL, rewriting), and **grounded generation** — phrasing a fluent answer *from the cited evidence*. It **explains**; it never **decides the number**.
+
+---
+
+## Data & ingestion
 
 ### How does it stay fresh without "learning" from conversation?
-
-It does **not** learn from questions — by design. It is a **read model** over a live store:
-
-- **Machines** keep it fresh through ingestion (new scans → extraction → append).
-- **Humans** update it through a **gated capture path** (into the structured store, with provenance + review).
-- The copilot only ever **reads** the result.
-
-So it stays current without ever letting a bad document become a trusted answer — and every answer remains reproducible.
+It's a **read model** over a live store. Machines keep it fresh via ingestion (new scans → extraction → append); humans update it via a **gated capture path** (structured store, provenance, review); the copilot only **reads**. So it's always current, never poisoned by chat.
 
 ### How do you stop the same fact being stored many times?
+**Dedup at write time** — **entity resolution**: deterministic keys (invoice #, serial) handle ~90% via idempotent **upsert** (re-ingest overwrites, never duplicates); near-duplicates collapse by **embedding similarity**; ambiguous cases go to a human. See **[[Data-Pipeline]]**.
 
-**Dedup at write time**, not at query time — this is **entity resolution**:
+### How do you handle OCR errors, handwriting, and Indonesian text?
+Three layers: **Document AI** handles print + much handwriting; **low-confidence extractions are quarantined for a human** (never silently trusted); and retrieval **stemming + fuzzy matching** absorbs residual typos. Bahasa is a non-issue for retrieval (tokenizes the same); the embedding model just needs to be multilingual.
 
-- Deterministic keys (invoice number, serial) handle ~90% via idempotent **upsert** — re-ingesting the same document overwrites, never duplicates.
-- Near-duplicates collapse by **embedding similarity**.
-- Ambiguous cases route to a **human**.
+### How does text-to-SQL stay safe (no hallucinated or destructive queries)?
+You never hand the LLM a raw connection. Guardrails: **schema-aware prompting** (it only sees real tables/columns), **read-only** credentials, an **allow-list** of tables/columns, **query validation** before execution (parse, reject writes/joins outside the allow-list), and often a **semantic layer** of curated metrics so common KPIs bypass generation entirely.
 
-Questions never enter the index at all, so there is nothing to de-duplicate on the read side.
+---
+
+## Production, scale & security
+
+### How is it sub-second?
+The heavy work (OCR, embedding, indexing) is **offline** in the ingest path. At serve time it's an **ANN lookup** (approximate nearest neighbour, not a full scan) + a cheap rerank + rendering. The compute path is just a **SQL aggregate**. Nothing at request time is O(corpus). See **[[Production-and-Scale]]**.
+
+### What's expensive, and how do you keep cost low?
+Cost lives in **OCR (per page)**, **embeddings (per chunk, once)**, and **LLM tokens (per answer)**. Keep it low by: embedding **once** at ingest (not per query), computing KPIs by **code** (no tokens), a **swappable LLM seam** (Gemini Flash by default, open-weights if volume demands), and **scale-to-zero** serving (Cloud Run) so idle costs nothing.
+
+### How does it scale to millions of documents?
+Brute-force cosine is O(n) per query — fine for thousands, dead at millions. You switch to an **ANN index (HNSW)** that finds nearest neighbours in ~O(log n) by walking a navigable graph, plus sharding/filtering by metadata. BM25 uses an **inverted index** so only documents sharing a query term are scored. See **[[Retrieval]]**.
+
+### How do you serve multiple clients (multi-tenancy) without leaking data?
+Every row and vector carries a **tenant id**; retrieval and SQL are **always filtered by tenant** at the data layer (not in the prompt). Options range from shared tables with row-level security to per-tenant schemas/indexes for stricter isolation. The copilot can only ever read within the caller's tenant + role (**RBAC**).
+
+### Data residency and compliance (Jakarta / BFSI)?
+Runs in **GCP `asia-southeast2` (Jakarta)** with **data-residency controls** — data and processing stay in-country. PII is de-identified (Cloud DLP) at ingest, access is role-scoped (RBAC), and every answer is traceable to a source (audit). *(Note: not every model is regional — lead with "data-residency controls," not "every model runs in Jakarta.")*
+
+### How do you defend against prompt injection / adversarial input?
+The architecture limits the blast radius: **numbers are computed, not generated**, so a prompt can't fake a KPI; **retrieval is grounded**, so answers are constrained to cited evidence; **the LLM has no tools/write access** (read model); text-to-SQL is **allow-listed + read-only**. Injection can at worst produce an ungrounded phrasing, which the citation/abstain gate catches.
+
+### What do you monitor in production?
+**Answer rate** (% grounded vs abstained), **latency** (p50/p95), **retrieval metrics** on a rolling eval set, **abstain reasons** (surfacing data gaps), **cost per answer**, and **extraction confidence** (how much is quarantined for humans). The abstain log *is* the product-improvement backlog.
+
+---
+
+## Strategy
+
+### RAG vs fine-tuning — when would you fine-tune?
+Default to **RAG**: facts live in retrievable, updatable, citable documents — you never retrain to add a new invoice. **Fine-tune** only for *behaviour*, not facts: a consistent format/tone, a domain-specific extraction task, or shrinking a small model for cost. Facts → RAG; behaviour → fine-tune. Most needs are RAG.
+
+### When would you make it agentic?
+When a question needs **multiple steps or tools** — "compare this clinic's SLA to the regional average and draft the escalation." An agent plans, calls the compute + retrieve tools, and composes. But agentic adds latency, cost, and failure modes, so v1 stays a **single-shot grounded copilot**; agents are earned when the questions genuinely need multi-hop reasoning.
