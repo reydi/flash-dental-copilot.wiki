@@ -50,7 +50,15 @@ It's a **read model** over a live store. Machines keep it fresh via ingestion (n
 Three layers: **Document AI** handles print + much handwriting; **low-confidence extractions are quarantined for a human** (never silently trusted); and retrieval **stemming + fuzzy matching** absorbs residual typos. Bahasa is a non-issue for retrieval (tokenizes the same); the embedding model just needs to be multilingual.
 
 ### How does text-to-SQL stay safe (no hallucinated or destructive queries)?
-You never hand the LLM a raw connection. Guardrails: **schema-aware prompting** (it only sees real tables/columns), **read-only** credentials, an **allow-list** of tables/columns, **query validation** before execution (parse, reject writes/joins outside the allow-list), and often a **semantic layer** of curated metrics so common KPIs bypass generation entirely.
+Treat generated SQL as **untrusted input** — validate before running, **at runtime, per query.** (The query doesn't exist until the user asks, so this is a **request-path gate, not a CI/deploy check** — a common mix-up. CI tests the text-to-SQL system's *quality* on example questions; it can't validate a query that will be generated live.) The stack:
+
+- **Read-only credentials on a replica** — the connection literally cannot write.
+- **Schema-aware / semantic layer** — the LLM only sees an **allow-listed** set of tables + columns (and curated metrics, so common KPIs bypass generation entirely).
+- **Runtime validation** — parse the SQL (AST), require a single `SELECT`, reject any write/DDL or non-allow-listed table, `EXPLAIN`/dry-run it.
+- **Sandbox** — statement **timeout** + **row cap**.
+- **Fallback** — if it doesn't validate, **abstain**; never run an unvalidated query.
+
+Worst case is a *rejected* query, never a bad write. Same discipline as never trusting user input — because generated SQL **is** untrusted input.
 
 ---
 
@@ -64,6 +72,9 @@ Cost lives in **OCR (per page)**, **embeddings (per chunk, once)**, and **LLM to
 
 ### How does it scale to millions of documents?
 Brute-force cosine is O(n) per query — fine for thousands, dead at millions. You switch to an **ANN index (HNSW)** that finds nearest neighbours in ~O(log n) by walking a navigable graph, plus sharding/filtering by metadata. BM25 uses an **inverted index** so only documents sharing a query term are scored. See **[[Retrieval]]**.
+
+### Why pgvector, and not a dedicated vector DB (Pinecone / Weaviate / Milvus)?
+At this scale, **fewer moving parts wins.** pgvector keeps the **structured tables and the embeddings in one Postgres** — one system to operate, secure, and back up — and lets you combine a **SQL metadata filter + vector search in a single query**. A dedicated store adds infra + cost you haven't earned yet. You move to one when scale/latency genuinely outgrows pgvector (millions of vectors, strict p95 targets). *Right-size first; migrate on a trigger, not on hype.*
 
 ### How do you serve multiple clients (multi-tenancy) without leaking data?
 Every row and vector carries a **tenant id**; retrieval and SQL are **always filtered by tenant** at the data layer (not in the prompt). Options range from shared tables with row-level security to per-tenant schemas/indexes for stricter isolation. The copilot can only ever read within the caller's tenant + role (**RBAC**).
