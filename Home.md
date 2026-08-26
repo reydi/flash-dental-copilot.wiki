@@ -22,6 +22,12 @@ The guiding principle:
 - **[[Roadmap]]** — what we'd add as it scales, and *why not now* (each upgrade behind a trigger).
 - **[[Roads-Not-Taken]]** — AI/LLM tech deliberately *not* here (fine-tuning, GraphRAG, agents, long-context…) and why it doesn't fit.
 
+**AI/ML ecosystem (background)**
+- **[[LLM-Fundamentals]]** — how LLMs actually work: tokens, attention, next-token prediction, prompting, tool use.
+- **[[Model-Landscape]]** — closed vs open models, and how to *select* for a client's constraints.
+- **[[GCP-AI-Stack]]** — which Google Cloud service does what (Vertex · Document AI · Gemini · Vector Search · BigQuery).
+- **[[MLOps-and-LLMOps]]** — running AI systems in production: the lifecycle, evals, drift, observability.
+
 **Reference**
 - **[[Glossary]]** — every concept in one place.
 
