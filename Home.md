@@ -18,6 +18,10 @@ The guiding principle:
 - **[[Data-Pipeline]]** — ingestion & entity resolution: OCR → two outputs, dedup, provenance.
 - **[[Production-and-Scale]]** — latency, cost, scaling, multi-tenancy, security, data residency.
 
+**Landscape & future**
+- **[[Roadmap]]** — what we'd add as it scales, and *why not now* (each upgrade behind a trigger).
+- **[[Roads-Not-Taken]]** — AI/LLM tech deliberately *not* here (fine-tuning, GraphRAG, agents, long-context…) and why it doesn't fit.
+
 **Reference**
 - **[[Glossary]]** — every concept in one place.
 

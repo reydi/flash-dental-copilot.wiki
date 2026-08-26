@@ -1,6 +1,8 @@
 # FAQ — Technical decisions & trade-offs
 
-Grouped: **[Retrieval & answering](#retrieval--answering)** · **[Data & ingestion](#data--ingestion)** · **[Production, scale & security](#production-scale--security)** · **[Strategy](#strategy)**
+Grouped: **[Retrieval & answering](#retrieval--answering)** · **[Data & ingestion](#data--ingestion)** · **[Production, scale & security](#production-scale--security)** · **[Strategy](#strategy)** · **[Edge cases](#edge-cases)**
+
+See also **[[Roadmap]]** (what we'd add, and why not now) and **[[Roads-Not-Taken]]** (AI/LLM tech deliberately *not* here, and why).
 
 ---
 
@@ -84,3 +86,34 @@ Default to **RAG**: facts live in retrievable, updatable, citable documents — 
 
 ### When would you make it agentic?
 When a question needs **multiple steps or tools** — "compare this clinic's SLA to the regional average and draft the escalation." An agent plans, calls the compute + retrieve tools, and composes. But agentic adds latency, cost, and failure modes, so v1 stays a **single-shot grounded copilot**; agents are earned when the questions genuinely need multi-hop reasoning.
+
+---
+
+## Edge cases
+
+### Two documents disagree (same serial, different values)?
+**Survivorship at write time**: the structured table keeps the canonical value (most recent / highest-confidence source) with **provenance** to every contributing document. If the disagreement is material, surface both with their dates rather than silently pick one. Never average conflicting facts.
+
+### The computed number disagrees with a document?
+**The computed value wins** — it's deterministic over the structured tables. A contradicting document is flagged as a data-quality issue (stale scan, extraction error) for the ingestion backlog, not shown as the answer.
+
+### A question needs both a number *and* context ("why is Kalimantan's first-time-fix low?")?
+Run **both** engines and compose: the compute path gives the stat (Kalimantan FTF = 63%), the retrieve path grounds the "why" with cited service logs / stockout notes. The answer is a computed number **plus** cited evidence.
+
+### An ambiguous question with several interpretations?
+Prefer a **best-effort grounded answer with its citation**, so the user sees *what* was answered and can refine. For genuinely split intent, ask **one clarifying question** rather than guess. Never fabricate to resolve ambiguity.
+
+### "As of when?" — time-sensitive questions?
+Every record carries a timestamp; the answer states the **as-of date** and store freshness. KPIs are computed over the current structured table, so they reflect the last ingest — shown, not hidden.
+
+### Off-topic or adversarial input (football, "capital of France", injection)?
+Below the abstain threshold → **abstain**. Interrogatives are stop-words, so "who / why" don't match documents that merely contain them. Injection can't fake a KPI (computed) or an ungrounded fact (citation + abstain gate).
+
+### PII appears in a retrieved document the user didn't ask about?
+De-identified at **ingest** (Cloud DLP) and refused at **answer** time — redaction is a property of the data + the guard layer, not of the question. RBAC further scopes what a role can see.
+
+### Near-duplicate results crowd the top-k?
+**MMR** (maximal marginal relevance) diversifies the top results, so you don't return five phrasings of the same document; upstream **entity resolution** also collapses duplicate sources.
+
+### A brand-new tenant with almost no data (cold start)?
+It **abstains honestly** and logs every miss — which *is* the ingestion to-do list. Value still lands immediately on whatever *is* ingested (computed KPIs over the first structured records), and coverage grows as documents arrive.
