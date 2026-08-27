@@ -16,6 +16,7 @@
 - [[Roads-Not-Taken]]
 
 **AI/ML ecosystem**
+- [[Mental-Model]] ⭐
 - [[LLM-Fundamentals]]
 - [[Model-Landscape]]
 - [[GCP-AI-Stack]]

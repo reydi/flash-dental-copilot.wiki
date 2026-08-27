@@ -23,6 +23,7 @@ The guiding principle:
 - **[[Roads-Not-Taken]]** — AI/LLM tech deliberately *not* here (fine-tuning, GraphRAG, agents, long-context…) and why it doesn't fit.
 
 **AI/ML ecosystem (background)**
+- **[[Mental-Model]]** ⭐ — *read this first.* The helicopter view: AI engineering = building reliable systems around unreliable models (model · data · app · platform).
 - **[[LLM-Fundamentals]]** — how LLMs actually work: tokens, attention, next-token prediction, prompting, tool use.
 - **[[Model-Landscape]]** — closed vs open models, and how to *select* for a client's constraints.
 - **[[GCP-AI-Stack]]** — which Google Cloud service does what (Vertex · Document AI · Gemini · Vector Search · BigQuery).

@@ -27,3 +27,39 @@
 **Read model vs write model** — the copilot only *reads*; all data hygiene (dedup, provenance, freshness, gating) lives in a separate *write* path (ingestion). This keeps every answer reproducible and auditable.
 
 **Computed, not generated** — numbers (KPIs) are computed by code / SQL over structured tables; the model only ever *explains* a number it did not invent.
+
+---
+
+## AI/ML ecosystem terms
+
+**Model** — a trained function mapping input → output, defined by learned **parameters (weights)**. "Gemini Flash" is a model; an embedding model is a model; an LLM is a (large) model.
+
+**Autoregressive** — generating one token at a time, each conditioned on all previous ones. *A storyteller who commits to each word before choosing the next, never seeing the future* — which is why generation is sequential and cost grows with length.
+
+**Frozen weights** — after training, the parameters never change during use. *A printed textbook: same words for every reader; to update it you print a new edition (retrain).* Why the model has no memory of your chats and a knowledge cutoff.
+
+**Pre-training → fine-tuning → alignment** — pre-train = learn language on a huge corpus (frozen at a cutoff); fine-tune = teach a task/**behaviour** on example pairs (adjusts weights); alignment (RLHF / constitutional) = shape it to be helpful and safe.
+
+**Fine-tuning** — training a pre-trained model further on task examples to bake in a **behaviour/format** (e.g. always emit this JSON), never facts. *(LoRA / PEFT = cheap fine-tuning of a few extra params.)*
+
+**Hallucination** — fluent, plausible text that isn't true — because the model predicts *plausible* tokens, not *true* ones. The reason we ground and compute.
+
+**Dense vs Mixture-of-Experts (MoE)** — **dense** = every parameter runs for every token. **MoE** = many "expert" sub-networks + a router that sends each token to only a few. *A hospital that triages you to 2 specialists instead of every doctor* — huge total capacity, small cost per query.
+
+**Constitutional AI** — Anthropic's alignment method: the model **critiques and rewrites its own answers** against a written set of principles (a "constitution"), instead of humans grading each output. *Teaching values via a code of conduct + self-check.*
+
+**Open-weight** — the model's trained weights are published (Llama, Mistral, Qwen), so you can download, run, inspect, and fine-tune it yourself. *The cake sent home, vs the restaurant-only dish* (closed / API models like GPT, Claude, Gemini).
+
+**Multimodal** — a model that handles multiple **modalities** (data types: text, image, audio, video), not just text. Gemini can read an invoice *image* + a text question together. *(Note: "modal/modality" = a data type; "model" = the trained network — different words.)*
+
+**LLM-as-judge** — using a capable LLM, given a rubric, to grade or compare outputs (e.g. faithfulness). *A scalable examiner* — but validate it against human labels, since judges have biases (they favour longer / their-own-style answers).
+
+**Context window** — how many tokens the model can attend to at once. Bigger ≠ free: cost + latency scale with tokens, and models get **"lost in the middle"** of huge contexts.
+
+**Temperature** — the randomness of generation. `0` = deterministic (always the top token); higher = more varied. Grounded, factual answers use **low temperature**.
+
+**MLOps / LLMOps** — DevOps for AI: CI/CD + versioning + monitoring, **plus** versioning **data and models**, watching for **drift**, and **eval gates**. LLMOps shifts the focus from training weights to versioning **prompts + retrieval**, plus eval, tracing, and cost monitoring.
+
+**Managed vs self-hosted** — managed (Vertex / an API): **pay per use**, no ops, but per-unit cost adds up and data leaves your walls. Self-hosted (open model on your GPUs): **fixed cost**, full data control (residency), but you run the infra. Choose by **volume + residency**.
+
+**SLA / SLO** — an **SLA** is the provider's service guarantee (uptime %); an **SLO** is *your* target for *your* users (e.g. p95 latency < 500ms), which you meet by configuring autoscaling, provisioned throughput, and regional redundancy.
