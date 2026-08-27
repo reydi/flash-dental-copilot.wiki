@@ -17,12 +17,31 @@ Nothing at request time is O(corpus), which is what keeps it sub-second.
 
 ## Cost model
 
-Cost concentrates in three places, each mitigated:
+Cost splits into **two buckets**:
 
-- **OCR** — per page, **once** at ingest (never per query).
-- **Embeddings** — per chunk, **once** at ingest; queries only embed the short question.
-- **LLM tokens** — per answer. Mitigated by: **computing KPIs in code** (zero tokens), a **swappable LLM seam** (Gemini Flash default; open-weights if volume demands), and **extractive answers** where generation isn't needed.
-- **Serving** — **scale-to-zero** (Cloud Run) so idle costs nothing.
+**① Ingestion — one-time, scales with how much DATA you have**
+- **OCR** — billed **per page**; every page of the client's historical documents runs through once. The big **onboarding** hit.
+- **Embeddings** — billed **per chunk (per token)**; the whole corpus is embedded once. *(Queries only embed the short question — negligible.)*
+
+**② Serving — per query, scales with TRAFFIC**
+- **LLM tokens** — **per answer**; the recurring biggie.
+- **Compute + Cloud Run** — **scales to zero** when idle.
+
+**Levers:** the *onboarding* hit (OCR + embeddings) is lowered with **cheaper/open models** and by **not re-embedding unchanged data**; the *recurring* hit (tokens) is driven toward zero with **compute KPIs in code**, a **cheaper model** (Gemini Flash), **fewer retrieved chunks**, and **caching**.
+
+> *Ingestion cost scales with your **data** (OCR per page + embeddings per chunk, paid once); serving cost scales with **traffic** (LLM tokens per answer). The onboarding hit is the corpus; the recurring hit is tokens — driven to zero with compute-by-code and caching.*
+
+## Self-host vs managed (per component)
+
+You don't have to *buy* every AI service — self-hosting cuts per-unit cost and keeps **data in-country** (residency). Difficulty differs sharply by component:
+
+| Component | Self-host option | Managed | Reach for self-host when |
+|---|---|---|---|
+| **Embeddings** | **easy** — open models (BGE · E5 · Sentence-Transformers) run cheaply on your own CPU/GPU; competitive on MTEB | Vertex / OpenAI embeddings (per token) | **default it** — small, cheap, residency-friendly |
+| **OCR** | possible — Tesseract · PaddleOCR · docTR (fine on clean docs) | **Document AI** — stronger on messy forms/handwriting | docs are clean, volume huge, or residency strict |
+| **LLM** | hardest — open-weight (Llama/Qwen) on your own GPUs | Gemini / GPT / Claude API | cost or residency forces it |
+
+**The framework:** self-hosting converts **per-unit variable cost → fixed infra cost** and keeps data in-country — but you run the ops and (for OCR/LLM) may trade some accuracy. **Decide by volume + residency + document quality.** For a residency-constrained BFSI client: **self-host embeddings**, **benchmark OCR** (Document AI if messy), **self-host the LLM only if forced.**
 
 ## Scaling to millions of documents
 

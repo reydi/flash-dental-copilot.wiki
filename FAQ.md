@@ -68,7 +68,10 @@ Worst case is a *rejected* query, never a bad write. Same discipline as never tr
 The heavy work (OCR, embedding, indexing) is **offline** in the ingest path. At serve time it's an **ANN lookup** (approximate nearest neighbour, not a full scan) + a cheap rerank + rendering. The compute path is just a **SQL aggregate**. Nothing at request time is O(corpus). See **[[Production-and-Scale]]**.
 
 ### What's expensive, and how do you keep cost low?
-Cost lives in **OCR (per page)**, **embeddings (per chunk, once)**, and **LLM tokens (per answer)**. Keep it low by: embedding **once** at ingest (not per query), computing KPIs by **code** (no tokens), a **swappable LLM seam** (Gemini Flash by default, open-weights if volume demands), and **scale-to-zero** serving (Cloud Run) so idle costs nothing.
+Cost splits into two buckets: **ingestion** (one-time, scales with data) — **OCR per page** + **embeddings per chunk**, paid once as the corpus comes in — and **serving** (per query, scales with traffic) — **LLM tokens per answer**. The onboarding hit is the corpus; the recurring hit is tokens. Drive it down by: **computing KPIs by code** (zero tokens), a **cheaper model** (Gemini Flash), **fewer retrieved chunks**, **caching** repeated questions, and **scale-to-zero** serving (Cloud Run). See **[[Production-and-Scale]]**.
+
+### Can you run OCR and embeddings without a paid service?
+Yes — and it's a key **cost + residency** lever. **Embeddings are easy to self-host** — open models (BGE, E5, Sentence-Transformers) run cheaply on your own hardware and are competitive with paid APIs — often the *right* call for a residency-constrained client. **OCR is possible** (Tesseract, PaddleOCR) but **Document AI is meaningfully better on messy forms/handwriting**, so it's an accuracy-vs-cost trade. The **LLM** is the hardest to self-host. Decide **per component** by **volume + residency + document quality** — see **[[Production-and-Scale]]**.
 
 ### How does it scale to millions of documents?
 Brute-force cosine is O(n) per query — fine for thousands, dead at millions. You switch to an **ANN index (HNSW)** that finds nearest neighbours in ~O(log n) by walking a navigable graph, plus sharding/filtering by metadata. BM25 uses an **inverted index** so only documents sharing a query term are scored. See **[[Retrieval]]**.
