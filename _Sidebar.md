@@ -8,6 +8,7 @@
 
 **Deep dives**
 - [[Retrieval]]
+- [[From-Scratch-Walkthrough]] 📓
 - [[Evaluation]]
 - [[Data-Pipeline]]
 - [[Production-and-Scale]]

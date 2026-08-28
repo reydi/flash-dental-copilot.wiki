@@ -2,6 +2,8 @@
 
 How the fuzzy-text engine finds the right document, from the simplest baseline to the production shape. Each rung fixes a weakness of the one below.
 
+> 📓 Want each rung **derived from scratch** — worked examples, Ruby code, and the *why* behind the log, the saturation curve, RRF, and cross-encoders? See **[[From-Scratch-Walkthrough]]**.
+
 ## 1. Lexical — match the words
 
 **TF-IDF** weights a term by frequency in a document (**TF**) × rarity across the corpus (**IDF**, log-compressed so ultra-rare words don't explode). Rank documents by **cosine similarity** to the question vector.
