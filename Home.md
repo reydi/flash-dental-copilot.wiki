@@ -6,12 +6,45 @@ The guiding principle:
 
 > **Compute what we can prove, retrieve-and-cite what we can't, and abstain rather than invent.**
 
+## 📖 Study path — read in this order
+
+The fastest route from "I built this" to "I can defend every layer of it under fire." Read top-to-bottom; each page assumes the ones above it.
+
+1. **[[Mental-Model]]** ⭐ — the frame: *AI engineering = building reliable systems around unreliable models.* Everything else hangs off this.
+2. **[[LLM-Fundamentals]]** — how the model itself works (tokens, attention, next-token prediction) — so you know *what* you're building around.
+3. **[[Architecture]]** — how *this* system works end-to-end: two phases, two engines, compute-vs-retrieve.
+4. **[[Retrieval]]** — the retrieval ladder (BM25 → embeddings → hybrid + RRF → reranking → HNSW). The mechanical heart.
+5. **[[Data-Pipeline]]** — ingestion: OCR → two outputs, entity resolution / dedup, provenance.
+6. **[[Evaluation]]** — how you *prove* it works: labeled sets, recall@k / nDCG, faithfulness, abstain-threshold calibration.
+7. **[[Production-and-Scale]]** — latency, cost model, scaling, multi-tenancy, security, data residency.
+8. **[[FAQ]]** — the drill deck: every decision, trade-off, *and* the deeper AI/ML conceptual probes (RAG-vs-agentic, transformer, evolving models), answered head-on.
+9. **[[Model-Landscape]]** · **[[GCP-AI-Stack]]** · **[[MLOps-and-LLMOps]]** — ecosystem context: choosing models, the GCP services, running it in production.
+10. **[[Roadmap]]** · **[[Roads-Not-Taken]]** — what you'd add next, and what you deliberately left out (and why).
+11. **[[Glossary]]** — reference; dip in whenever a term is fuzzy.
+
+### 🎯 Concepts to be able to explain cold
+
+Tick each off — if you can't say it in two sentences with one example, re-read the linked page. These are the exact things reviewers probed.
+
+- **Retrieval** — BM25 (lexical) vs embeddings (semantic) vs **hybrid**; **RRF** fusion; **cross-encoder reranking**; **HNSW / ANN** (~O(log n)); **MMR** for diversity. → [[Retrieval]]
+- **Grounding** — cite-or-**abstain** gate; **compute** numbers by code vs **generate** text; why that kills hallucinated KPIs. → [[Architecture]]
+- **LLM internals** — tokens, **attention** (weighs every other token), **autoregressive** next-token prediction, why hallucination happens (plausible ≠ true). → [[LLM-Fundamentals]]
+- **What a transformer does** — stacked attention → probability over next token → sample → repeat. → [[FAQ]] (AI/ML fundamentals)
+- **RAG vs agentic RAG** = **harness vs loop engineering** — default to the deterministic harness; earn the loop. → [[FAQ]], [[Roads-Not-Taken]]
+- **Document AI (vision) vs plain OCR** — text-blob vs structured fields; when each wins; one pass → **two outputs**. → [[FAQ]], [[Data-Pipeline]]
+- **Entity resolution / dedup** — deterministic keys → embedding similarity → human review; **cosine similarity**; idempotent **BigQuery MERGE** upsert. → [[Data-Pipeline]]
+- **Evaluation** — **recall@k**, **nDCG**, **faithfulness** (LLM-judge), **abstain-threshold calibration** (sweep on positives + negatives). → [[Evaluation]]
+- **Cost model** — **ingestion** (OCR/page + embeddings/chunk, one-time) vs **serving** (LLM tokens/query, recurring); the specific levers to cut each. → [[FAQ]], [[Production-and-Scale]]
+- **Self-host vs managed** — decide **per component** (embeddings easy, OCR a trade, LLM hardest) by volume + residency + doc quality. → [[Production-and-Scale]]
+- **Security & isolation** — multi-tenancy (tenant-id filter at the data layer), **RBAC**, **PII/DLP** redaction, data residency, text-to-SQL as untrusted input. → [[Production-and-Scale]]
+- **Model landscape** — closed vs open-weight; selecting for a client; the **swappable seam** to stay fresh; **RAG vs fine-tuning** (facts→RAG, behaviour→fine-tune). → [[Model-Landscape]], [[FAQ]]
+- **CS foundations** (for the coding round) — **hash-map** O(1) lookup & how RAM makes it O(1); **Big-O** & the **logarithm** intuition (halvings to 1); **top-k frequent** (count → sort D log D → take k); two-pointer; dummy-head linked list. → [[Glossary]]
+
 ## Pages
 
 **Start here**
 - **[[Architecture]]** — how a raw document becomes an answer on screen (the two phases, the two engines).
-- **[[FAQ]]** — the technical decisions and trade-offs, answered head-on (retrieval · data · production · strategy).
-- **[[Deep-Dive-Questions]]** — the hardest conceptual AI/ML probes a reviewer fires, with model answers.
+- **[[FAQ]]** — the drill deck: technical decisions, trade-offs, *and* the hardest conceptual AI/ML probes, answered head-on (retrieval · data · production · strategy · AI/ML fundamentals).
 
 **Deep dives**
 - **[[Retrieval]]** — the retrieval ladder: BM25 → embeddings → hybrid + RRF → reranking → HNSW.

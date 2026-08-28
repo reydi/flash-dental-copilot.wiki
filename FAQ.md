@@ -1,6 +1,6 @@
 # FAQ — Technical decisions & trade-offs
 
-Grouped: **[Retrieval & answering](#retrieval--answering)** · **[Data & ingestion](#data--ingestion)** · **[Production, scale & security](#production-scale--security)** · **[Strategy](#strategy)** · **[Edge cases](#edge-cases)**
+Grouped: **[Retrieval & answering](#retrieval--answering)** · **[Data & ingestion](#data--ingestion)** · **[Production, scale & security](#production-scale--security)** · **[Strategy](#strategy)** · **[Edge cases](#edge-cases)** · **[AI/ML fundamentals](#aiml-fundamentals)**
 
 See also **[[Roadmap]]** (what we'd add, and why not now) and **[[Roads-Not-Taken]]** (AI/LLM tech deliberately *not* here, and why).
 
@@ -49,6 +49,12 @@ It's a **read model** over a live store. Machines keep it fresh via ingestion (n
 ### How do you handle OCR errors, handwriting, and Indonesian text?
 Three layers: **Document AI** handles print + much handwriting; **low-confidence extractions are quarantined for a human** (never silently trusted); and retrieval **stemming + fuzzy matching** absorbs residual typos. Bahasa is a non-issue for retrieval (tokenizes the same); the embedding model just needs to be multilingual.
 
+### When do you use Document AI (vision) vs plain OCR?
+**Plain OCR** (Vision API / Tesseract) pulls **raw text** out of an image — a text blob, no structure. **Document AI** adds **layout + entity understanding** — it knows the page is an invoice and returns **structured fields**: invoice number, date, line-item **tables**, key-value pairs — handling complex layouts and handwriting. Use **OCR when you just need text** you'll parse yourself; **Document AI when you need structured extraction from forms.** Document AI costs more per page but saves brittle parsing logic. A **multimodal Vision-LLM** is the flexible fallback for odd, low-volume layouts.
+
+### How do you structure messy documents (PDFs, scans, spreadsheets)?
+One extraction pass (**Document AI**) over each scan produces **two outputs**: the **unstructured text → the semantic index** (for retrieval) and the **structured fields → SQL tables** (for computed KPIs), plus the **archived original** for provenance. Low-confidence extractions are **quarantined for a human**, never silently trusted. See **[[Architecture]]**, **[[Data-Pipeline]]**.
+
 ### How does text-to-SQL stay safe (no hallucinated or destructive queries)?
 Treat generated SQL as **untrusted input** — validate before running, **at runtime, per query.** (The query doesn't exist until the user asks, so this is a **request-path gate, not a CI/deploy check** — a common mix-up. CI tests the text-to-SQL system's *quality* on example questions; it can't validate a query that will be generated live.) The stack:
 
@@ -69,6 +75,15 @@ The heavy work (OCR, embedding, indexing) is **offline** in the ingest path. At 
 
 ### What's expensive, and how do you keep cost low?
 Cost splits into two buckets: **ingestion** (one-time, scales with data) — **OCR per page** + **embeddings per chunk**, paid once as the corpus comes in — and **serving** (per query, scales with traffic) — **LLM tokens per answer**. The onboarding hit is the corpus; the recurring hit is tokens. Drive it down by: **computing KPIs by code** (zero tokens), a **cheaper model** (Gemini Flash), **fewer retrieved chunks**, **caching** repeated questions, and **scale-to-zero** serving (Cloud Run). See **[[Production-and-Scale]]**.
+
+### What are the *specific* techniques to reduce RAG cost?
+Beyond the buckets above, the concrete levers a reviewer will push for:
+- **Retrieve fewer, better chunks** — tune top-k down; add a **reranker** so you send fewer but more relevant chunks.
+- **Contextual compression** — compress/summarize retrieved chunks *before* the LLM (fewer input tokens).
+- **Semantic caching** — cache answers to *similar* questions; **prompt caching** — reuse a cached prompt prefix.
+- **Model cascade / routing** — a cheap model for easy questions, escalate only when needed.
+- **Compute-by-code** — KPIs in SQL, zero tokens.
+- **Smaller / quantized / self-hosted models**; **self-host embeddings**; **don't re-embed unchanged data**.
 
 ### Can you run OCR and embeddings without a paid service?
 Yes — and it's a key **cost + residency** lever. **Embeddings are easy to self-host** — open models (BGE, E5, Sentence-Transformers) run cheaply on your own hardware and are competitive with paid APIs — often the *right* call for a residency-constrained client. **OCR is possible** (Tesseract, PaddleOCR) but **Document AI is meaningfully better on messy forms/handwriting**, so it's an accuracy-vs-cost trade. The **LLM** is the hardest to self-host. Decide **per component** by **volume + residency + document quality** — see **[[Production-and-Scale]]**.
@@ -131,3 +146,24 @@ De-identified at **ingest** (Cloud DLP) and refused at **answer** time — redac
 
 ### A brand-new tenant with almost no data (cold start)?
 It **abstains honestly** and logs every miss — which *is* the ingestion to-do list. Value still lands immediately on whatever *is* ingested (computed KPIs over the first structured records), and coverage grows as documents arrive.
+
+---
+
+## AI/ML fundamentals
+
+*The deeper **conceptual** probes a senior reviewer fires — "explain the thing," not "explain your choice." Each answer: **claim → mechanism → the trade-off / when it flips.** Answer well by leading with the strongest point, anchoring with one concrete example, naming the trade-off, and closing on the "so what."*
+
+### What's the difference between RAG and agentic RAG? (and loop vs harness engineering)
+Plain RAG is a **fixed, single-shot pipeline**: retrieve once → generate. **Agentic RAG** lets the LLM **act as an agent that decides** — whether to retrieve, what to query, retrieve *multiple* times, rewrite the query, use *multiple* tools, and **reflect-and-re-retrieve** if the results are weak. RAG is a straight line; agentic RAG is a **dynamic, multi-step loop.**
+
+This is the same axis as **loop vs harness engineering** — the exact question an FDE reviewer probes:
+- **Harness** — *you* engineer a deterministic pipeline; the LLM does **bounded jobs at fixed points**. Reliable, testable, cheap. *(This system is a harness.)*
+- **Loop** — the LLM drives its own **Reason → Act → Observe** loop dynamically. Flexible, but costlier and less predictable.
+
+**Decide:** default to the **harness**; reach for the **loop** only when the task is genuinely open-ended and the steps can't be predetermined — and gate it behind the reliability work, because a loop fails in more ways. See **[[Roads-Not-Taken]]**.
+
+### What does a transformer do?
+It's the core of an LLM — a **stacked** architecture that, at each step, uses **attention** to weigh **how much every other token matters** to the current one (resolving context and ambiguity), then predicts a **probability distribution over the next token**, samples one, appends it, and **repeats** (**autoregressive**). All its knowledge is **patterns from training data** — which is why it produces **plausible, not necessarily true** text, and why this system **grounds** answers in evidence and **computes** numbers by code rather than trusting the model. See **[[LLM-Fundamentals]]**.
+
+### How do you handle the fast-evolving model landscape?
+Keep the model behind a **swappable seam**, and evaluate each new one on the **client's actual task with your eval harness** (recall@k / faithfulness) — **not** the leaderboard. Weigh **cost / latency / residency**, not just quality. **Task-fit over hype:** a new model ships only when the eval says it's genuinely better for *this* workload. See **[[Model-Landscape]]**, **[[Evaluation]]**.

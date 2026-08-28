@@ -14,6 +14,16 @@
 
 **Fusion (RRF)** — Reciprocal Rank Fusion: merge several ranked lists by rank position, `Σ 1 / (k + rank)`, so documents ranked well in *both* lists rise to the top. The step that *combines* a hybrid search.
 
+**Cross-encoder reranking** — a second, slower-but-sharper pass: feed the query **and** each candidate document *together* through one model that scores their relevance jointly (unlike the bi-encoder embeddings, which encode each in isolation). Run it only on the top-k from retrieval — accuracy where it's cheap, speed where it isn't.
+
+**HNSW / ANN** — Approximate Nearest Neighbour via a Hierarchical Navigable Small-World graph: walk a layered graph to the nearest vectors in ~`O(log n)` instead of scanning all `n`. Trades a sliver of recall for a massive speed-up — what makes vector search survive millions of documents.
+
+**MMR (maximal marginal relevance)** — diversify the top-k so you don't return five phrasings of the same fact: each pick balances *relevance to the query* against *dissimilarity from what's already chosen*.
+
+**Contextual compression** — summarize/trim retrieved chunks *before* they hit the LLM, cutting input tokens (and cost) without dropping the signal.
+
+**Semantic / prompt caching** — *semantic*: reuse a cached answer for a **similar** question (matched by embedding, not exact text); *prompt*: reuse a cached prompt **prefix** so repeated context isn't re-billed.
+
 **Grounding** — an answer must be traceable to retrieved evidence (or a computed number) and **cited** to its source — never invented.
 
 **Abstain** — when no retrieved document clears the similarity threshold, the system returns *"not in our records"* instead of guessing. A confident wrong answer is worse than an honest "I don't know."
@@ -33,6 +43,20 @@
 ## AI/ML ecosystem terms
 
 **Model** — a trained function mapping input → output, defined by learned **parameters (weights)**. "Gemini Flash" is a model; an embedding model is a model; an LLM is a (large) model.
+
+**Transformer** — the architecture inside an LLM: **stacked** layers that, at each step, use **attention** to weigh how much every other token matters to the current one, then predict a probability distribution over the next token, sample, append, and repeat (autoregressive). All its knowledge is patterns from training — hence plausible-not-true output, hence grounding.
+
+**Attention** — the mechanism that lets a token "look at" every other token and weigh their relevance, so the model resolves context and ambiguity ("it" → which noun?). The core operation the transformer stacks.
+
+**Vector database** — external storage for embeddings with a fast similarity index (pgvector, Pinecone, Milvus). *Distinct from the vectors **inside** an LLM:* the LLM computes vectors internally as it runs; a vector DB is a separate system that **stores** embeddings so you can retrieve by nearest-neighbour. The LLM never queries a vector DB itself — the app does, then hands results to the LLM.
+
+**Agentic RAG** — RAG where the LLM **decides** the retrieval (whether, what, how many times, rewrite, reflect-and-re-retrieve, use tools), vs plain RAG's fixed retrieve-once → generate. A dynamic multi-step loop vs a straight line.
+
+**Loop vs harness engineering** — two ways to build with an LLM. **Harness** = *you* engineer a deterministic pipeline; the LLM does bounded jobs at fixed points (reliable, testable, cheap — *this system*). **Loop** = the LLM drives its own Reason → Act → Observe cycle (flexible, but costlier and fails in more ways). Default to the harness; earn the loop.
+
+**Document AI vs plain OCR** — **plain OCR** (Tesseract / Vision API) returns a **raw text blob**; **Document AI** adds layout + entity understanding and returns **structured fields** (invoice number, line-item tables, key-values), handling forms and handwriting. OCR when you just need text; Document AI when you need structure. One Document AI pass yields **two outputs**: text → semantic index, fields → SQL tables.
+
+**Upsert / MERGE (idempotent)** — write-if-new-else-update in one atomic operation (BigQuery `MERGE ... WHEN MATCHED ... WHEN NOT MATCHED`). **Idempotent** = running it twice with the same input yields the same result — so re-ingesting a document can't create duplicates. The write-path primitive behind entity resolution.
 
 **Autoregressive** — generating one token at a time, each conditioned on all previous ones. *A storyteller who commits to each word before choosing the next, never seeing the future* — which is why generation is sequential and cost grows with length.
 
@@ -63,3 +87,23 @@
 **Managed vs self-hosted** — managed (Vertex / an API): **pay per use**, no ops, but per-unit cost adds up and data leaves your walls. Self-hosted (open model on your GPUs): **fixed cost**, full data control (residency), but you run the infra. Choose by **volume + residency**.
 
 **SLA / SLO** — an **SLA** is the provider's service guarantee (uptime %); an **SLO** is *your* target for *your* users (e.g. p95 latency < 500ms), which you meet by configuring autoscaling, provisioned throughput, and regional redundancy.
+
+---
+
+## Computer-science foundations (coding round)
+
+**Big-O** — how work grows as input `n` grows, ignoring constants. `O(1)` flat, `O(log n)` barely moves, `O(n)` linear, `O(n log n)` a sort, `O(n²)` a nested loop. You reason about the *dominant* term: `O(n + d log d)` → the bigger of the two wins as things scale.
+
+**Logarithm** — `log₂(n)` = **how many times you halve `n` to reach 1** (or: how many doublings to *reach* `n`). `log₂(1,000,000) ≈ 20`. It shows up wherever you repeatedly split in half — binary search, HNSW's graph walk, the levels of a divide-and-conquer sort — which is why those are `O(log n)` cheap.
+
+**Hashing / hash function** — a function that turns a key into a number (a bucket index) directly. The point: you compute *where* a key lives instead of **searching** for it — no loop over the other buckets.
+
+**Hash map / dictionary** — a key→value store built on hashing: `O(1)` average insert and lookup, because the hash sends you **straight to the bucket**. The workhorse of counting/dedup problems (Ruby `Hash` / `tally`). *(Collisions — two keys, one bucket — are handled by a small list per bucket; still ~O(1) when the table is sized well.)*
+
+**RAM (random-access memory)** — memory where any address costs the **same** to read, regardless of position — that's the "random access." It's what makes a hash-map's "jump straight to bucket `i`" genuinely `O(1)`: the hardware doesn't walk there, it addresses it directly.
+
+**Top-k frequent** — the canonical pattern: **count** with a hash-map (`O(n)`) → **sort** the `d` distinct keys by count (`O(d log d)`) → **take the top k**. Total `O(n + d log d)`. *(For large `d`, a size-`k` heap beats the full sort at `O(n log k)`.)* Ruby: `words.tally.max_by(k) { |_word, count| count }`.
+
+**Two-pointer** — walk one input with two indices (both ends inward, or fast/slow) to solve in one pass, `O(n)` time and `O(1)` extra space — pair-sum, palindrome, cycle detection.
+
+**Dummy-head (sentinel) node** — a throwaway node placed before a linked list's real head so insert/delete logic has no special-case for the first element; return `dummy.next` at the end. Removes edge-case branches.
