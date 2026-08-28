@@ -2,7 +2,8 @@
 
 How the fuzzy-text engine finds the right document, from the simplest baseline to the production shape. Each rung fixes a weakness of the one below.
 
-> 📓 Want each rung **derived from scratch** — worked examples, Ruby code, and the *why* behind the log, the saturation curve, RRF, and cross-encoders? See **[[From-Scratch-Walkthrough]]**.
+> 📓 **This page is the map.** Each rung has a *derive-it-and-code-it* page — worked examples + Ruby + the *why*:
+> **[[Foundations]]** → **[[BM25]]** → **[[Embeddings]]** → **[[Hybrid-Search-and-RRF]]** → **[[Reranking]]**.
 
 ## 1. Lexical — match the words
 

@@ -6,8 +6,12 @@
 - [[FAQ]]
 
 **Deep dives**
-- [[Retrieval]]
-- [[From-Scratch-Walkthrough]] 📓
+- [[Retrieval]] — the ladder (map)
+  - 📓 [[Foundations]]
+  - 📓 [[BM25]]
+  - 📓 [[Embeddings]]
+  - 📓 [[Hybrid-Search-and-RRF]]
+  - 📓 [[Reranking]]
 - [[Evaluation]]
 - [[Data-Pipeline]]
 - [[Production-and-Scale]]
