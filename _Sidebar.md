@@ -38,18 +38,26 @@
 
 **Algorithms (coding interview)**
 - [[Algorithms]] — the playbook (map)
-  - 📓 [[Complexity]]
-  - 📓 [[Hashing-and-Hash-Maps]]
-  - 📓 [[Two-Pointers-and-Sliding-Window]]
-  - 📓 [[Linked-Lists]]
-  - 📓 [[Sorting-and-Binary-Search]]
-  - 📓 [[Top-K-and-Heaps]]
-  - 📓 [[Stacks-and-Queues]]
-  - 📓 [[Intervals]]
-  - 📓 [[Trees]]
-  - 📓 [[Graphs]]
-  - 📓 [[Recursion-and-Backtracking]]
-  - 📓 [[Dynamic-Programming]]
+  - ⭐ [[Cheatsheet]] — all patterns + Big-O
+  - *Medium* · bare minimum
+    - 📓 [[Complexity]]
+    - 📓 [[Hashing-and-Hash-Maps]]
+    - 📓 [[Two-Pointers-and-Sliding-Window]]
+    - 📓 [[Linked-Lists]]
+    - 📓 [[Sorting-and-Binary-Search]]
+    - 📓 [[Top-K-and-Heaps]]
+    - 📓 [[Stacks-and-Queues]]
+    - 📓 [[Intervals]]
+    - 📓 [[Trees]]
+    - 📓 [[Graphs]]
+    - 📓 [[Recursion-and-Backtracking]]
+    - 📓 [[Dynamic-Programming]]
+  - *Advanced* · situational
+    - 📓 [[Union-Find]]
+    - 📓 [[Tries]]
+    - 📓 [[Dijkstra-and-Weighted-Shortest-Paths]]
+    - 📓 [[Bit-Manipulation]]
+    - 📓 [[Range-Queries]]
 
 **Reference**
 - [[Glossary]]

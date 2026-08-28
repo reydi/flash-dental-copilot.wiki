@@ -51,4 +51,4 @@ end
 "**Number of ways**," "**min / max cost**," "**longest / shortest**," "**can you make X**," over choices with **overlapping subproblems** → DP. Start from the plain recursion, then cache.
 
 ---
-**map:** [[Algorithms]]
+**map:** [[Algorithms]] · **advanced →** [[Union-Find]]

@@ -69,8 +69,9 @@ Tick each off — if you can't say it in two sentences with one example, re-read
 
 **Algorithms (coding interview)**
 - **[[Algorithms]]** — the coding-round playbook: pattern-picker, complexity cheat-sheet, and how to *run* the interview.
-  - 📓 *foundations:* [[Complexity]] · [[Hashing-and-Hash-Maps]] · [[Two-Pointers-and-Sliding-Window]] · [[Linked-Lists]] · [[Sorting-and-Binary-Search]] · [[Top-K-and-Heaps]]
-  - 📓 *structures & techniques:* [[Stacks-and-Queues]] · [[Intervals]] · [[Trees]] · [[Graphs]] · [[Recursion-and-Backtracking]] · [[Dynamic-Programming]]
+  - ⭐ **[[Cheatsheet]]** — the one-pager: Big-O growth, every pattern's time/space + tell, data-structure costs.
+  - 📓 *Medium (foundations + structures):* [[Complexity]] · [[Hashing-and-Hash-Maps]] · [[Two-Pointers-and-Sliding-Window]] · [[Linked-Lists]] · [[Sorting-and-Binary-Search]] · [[Top-K-and-Heaps]] · [[Stacks-and-Queues]] · [[Intervals]] · [[Trees]] · [[Graphs]] · [[Recursion-and-Backtracking]] · [[Dynamic-Programming]]
+  - 📓 *Advanced (situational):* [[Union-Find]] · [[Tries]] · [[Dijkstra-and-Weighted-Shortest-Paths]] · [[Bit-Manipulation]] · [[Range-Queries]]
 
 **Reference**
 - **[[Glossary]]** — every concept in one place.
