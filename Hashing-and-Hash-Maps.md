@@ -50,5 +50,15 @@ The move: **the thing you'd nested-loop to find, you pre-store in a hash and loo
 
 Hashing destroys **order** and spends **memory**. If the input is already **sorted**, two pointers (**[[Two-Pointers-and-Sliding-Window]]**) often solve the same problem in O(1) space.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Two Sum** — return the indices of the two numbers that add to a target.
+- **Group Anagrams** — bucket words that are letter-rearrangements of each other.
+- **First Unique Character** — index of the first non-repeating char in a string.
+- **Subarray Sum Equals K** — count contiguous subarrays summing to `k` (prefix sum + hash).
+- **Longest Consecutive Sequence** — longest run of consecutive integers in an unsorted array, in O(n).
+
 ---
 **map:** [[Algorithms]] · **→** [[Two-Pointers-and-Sliding-Window]]

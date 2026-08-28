@@ -43,5 +43,15 @@ Dijkstra assumes that once a node is settled you've found its cheapest cost — 
 
 "**Shortest / cheapest / fastest**" with **weights / costs / times** on the edges → Dijkstra (heap-based). "Fewest steps," unweighted → plain BFS.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Network Delay Time** — time for a signal to reach all nodes.
+- **Cheapest Flights Within K Stops** — min cost with a stop limit. *(Bellman-Ford / bounded Dijkstra)*
+- **Path With Minimum Effort** — grid path minimizing the largest single step.
+- **Swim in Rising Water** — earliest time you can cross a rising grid.
+- **Shortest Path in a Weighted Graph** — the baseline.
+
 ---
 **map:** [[Algorithms]] · **→** [[Bit-Manipulation]]

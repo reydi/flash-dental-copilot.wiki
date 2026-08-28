@@ -50,5 +50,15 @@ end
 
 "**Number of ways**," "**min / max cost**," "**longest / shortest**," "**can you make X**," over choices with **overlapping subproblems** → DP. Start from the plain recursion, then cache.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Climbing Stairs** — ways to reach step n taking 1 or 2 at a time. *(it's Fibonacci)*
+- **House Robber** — max sum with no two adjacent picks.
+- **Coin Change** — fewest coins to make an amount.
+- **Longest Increasing Subsequence** — length of the longest increasing run (not contiguous).
+- **Edit Distance** — min inserts/deletes/replaces to turn one string into another. *(2-D DP — hard)*
+
 ---
 **map:** [[Algorithms]] · **advanced →** [[Union-Find]]

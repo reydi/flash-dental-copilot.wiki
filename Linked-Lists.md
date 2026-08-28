@@ -49,5 +49,15 @@ O(n) time, O(1) space. Draw it with 3 nodes before coding — reversal bugs almo
 
 "**Reverse**," "**nth from end**," "**merge two lists**," "**detect a cycle**," "**remove**" → dummy head and/or fast-slow pointers. Always draw the pointers first.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Reverse a Linked List** — in place, O(1) space.
+- **Middle of the List** — one pass, fast/slow.
+- **Linked List Cycle** — detect a loop (then find where it starts).
+- **Merge Two Sorted Lists** — into one sorted list.
+- **Remove Nth Node From End** — in a single pass.
+
 ---
 **map:** [[Algorithms]] · **→** [[Sorting-and-Binary-Search]]

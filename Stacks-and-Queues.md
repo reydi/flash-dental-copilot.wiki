@@ -57,5 +57,15 @@ A queue is the engine of **breadth-first search** (level-by-level) over **[[Tree
 
 "**Valid parentheses / nesting**," "**next greater / smaller**," "**undo / most-recent-first**" → stack. "**Level order**," "**fewest steps**," "**process in arrival order**" → queue.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Valid Parentheses** — are the brackets balanced and correctly nested?
+- **Min Stack** — push/pop/top and **getMin**, all O(1).
+- **Evaluate Reverse Polish Notation** — compute a postfix expression.
+- **Daily Temperatures** — days until a warmer day. *(monotonic stack)*
+- **Sliding Window Maximum** — max of every window of size k. *(monotonic deque — hard)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Intervals]]

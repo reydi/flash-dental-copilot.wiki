@@ -34,5 +34,16 @@ Divide-and-conquer: split the list in half `log n` times (the **levels**), and a
 
 Every solution has a time cost **and** a space cost. A hash map turns an O(n²)-time / O(1)-space brute force into O(n)-time / **O(n)-space** — you *bought* speed with memory. State both, and name the trade you made.
 
+## Practice — state the Big-O
+
+For each, give **time + space** and justify in one sentence:
+
+- One loop over `n` doing O(1) work each. *(→ O(n))*
+- A loop that **halves** `n` until it reaches 1. *(→ O(log n))*
+- Two nested loops, the inner running to the outer's index (1+2+…+n). *(→ O(n²))*
+- Count word frequencies, **then** sort the `d` distinct words by count. *(→ O(n + d log d))*
+- Recursion that calls itself **twice** on `n-1` with no cache. *(→ O(2ⁿ))*
+- Build a hash set from `n` items, then do `n` lookups. *(→ O(n) time, O(n) space)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Hashing-and-Hash-Maps]]

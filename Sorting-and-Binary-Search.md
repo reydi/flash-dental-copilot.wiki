@@ -34,5 +34,15 @@ Merge sort: `log n` levels of halving × O(n) work merging each level (**[[Compl
 
 "**Sorted input**," "**find / first-that**," "**median / kth**," "**would sorting simplify this?**" → binary search, or sort-then-scan.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Binary Search** — find a target in a sorted array.
+- **First and Last Position** — the start/end index of a target (boundary search).
+- **Search in Rotated Sorted Array** — sorted, then rotated at an unknown pivot.
+- **Kth Largest Element** — via sort (or a heap — see [[Top-K-and-Heaps]]).
+- **Koko Eating Bananas** — min eating speed to finish in H hours. *(binary-search the **answer**)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Top-K-and-Heaps]]

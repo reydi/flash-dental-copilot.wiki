@@ -38,5 +38,15 @@ end
 
 "**Appears once / twice**," "**without extra space**," "**toggle / flags / mask**," "**count bits**," "**n ≤ 20 subsets**" → bit tricks. Don't force it — reach here only when the bit view is genuinely simpler.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Single Number** — the one value that appears once (all others twice). *(XOR)*
+- **Number of 1 Bits** — count set bits (Hamming weight).
+- **Counting Bits** — set-bit count for every number 0…n.
+- **Missing Number** — the one integer missing from 0…n.
+- **Subsets (bitmask)** — enumerate all subsets by counting 0…(2ⁿ−1).
+
 ---
 **map:** [[Algorithms]] · **→** [[Range-Queries]]

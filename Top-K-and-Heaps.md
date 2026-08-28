@@ -38,5 +38,15 @@ A binary heap is an array where every parent ≤ its children (min-heap). `push`
 
 "**k most / least**," "**k closest**," "**top k**," "**k largest in a stream**" → count-then-heap (or count-then-partial-sort). State **O(n + d log d)** first, then offer the **O(d log k)** heap refinement — naming both is the senior signal.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Kth Largest Element** — in an unsorted array.
+- **Top K Frequent Elements** — the drilled one.
+- **K Closest Points to Origin** — the k nearest points.
+- **Merge k Sorted Lists** — one sorted output (a heap of the k heads).
+- **Find Median from a Data Stream** — median as numbers arrive. *(two heaps — hard)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Stacks-and-Queues]]

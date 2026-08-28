@@ -44,5 +44,15 @@ The window never moves backward → each character enters and leaves at most onc
 
 "**Sorted** array," "**pair / triplet**," "**in place**," "**contiguous** subarray/substring," "**longest / shortest** window" → two pointers or a window, not a nested loop.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Valid Palindrome** — ignoring case and non-alphanumerics, is it a palindrome?
+- **Two Sum II** — same, but the array is **sorted** (do it in O(1) space).
+- **Container With Most Water** — most water between two vertical lines.
+- **Longest Substring Without Repeating Characters** — length of the longest such window.
+- **Minimum Window Substring** — smallest substring of S containing all chars of T. *(hard window)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Linked-Lists]]

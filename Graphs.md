@@ -44,5 +44,15 @@ For a **DAG** (directed, acyclic): order nodes so every edge points forward — 
 All of the above are **O(V + E)** — each vertex and edge visited once.
 "**Graph / network / grid / map**," "**islands / regions**," "**fewest steps**," "**dependencies / prerequisites / build order**," "**can you reach**" → model it as a graph, then **BFS** (shortest / level) or **DFS** (reach / components) — always with a **visited** set.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Number of Islands** — count connected land regions in a grid.
+- **Clone Graph** — deep-copy a connected undirected graph.
+- **Course Schedule** — can all courses be finished given prerequisites? *(cycle / topo sort)*
+- **Rotting Oranges** — minutes until every orange rots. *(multi-source BFS)*
+- **Word Ladder** — fewest one-letter transformations between two words. *(BFS — hard)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Recursion-and-Backtracking]]

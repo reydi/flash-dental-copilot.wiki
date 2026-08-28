@@ -40,5 +40,15 @@ Once sorted by start, an overlap can only be with the **immediately previous** k
 
 "**Intervals / ranges**," "**overlap**," "**merge**," "**meeting rooms / bookings**," "**[start, end]**" → sort by start (or end), then one sweep.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Merge Intervals** — merge all overlapping ranges.
+- **Insert Interval** — add a new interval into a sorted, non-overlapping list.
+- **Meeting Rooms** — can one person attend all meetings? (any overlap?)
+- **Meeting Rooms II** — minimum rooms needed for all meetings.
+- **Non-overlapping Intervals** — fewest removals to make them disjoint. *(greedy, sort by end)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Trees]]

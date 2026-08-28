@@ -39,5 +39,15 @@ A **[[Hashing-and-Hash-Maps|hash set]]** gives O(1) *exact* lookup but knows not
 
 "**Prefix**," "**starts-with**," "**autocomplete / dictionary / word search**," "**add and search word**" → trie. *(For a fixed small alphabet, back the children with a 26-slot array instead of a hash.)*
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Implement Trie** — insert, search, and startsWith.
+- **Longest Common Prefix** — shared prefix across a list of strings.
+- **Add and Search Word** — search supporting `.` wildcards.
+- **Word Search II** — find all dictionary words on a grid. *(trie + backtracking)*
+- **Autocomplete** — top suggestions for a typed prefix.
+
 ---
 **map:** [[Algorithms]] · **→** [[Dijkstra-and-Weighted-Shortest-Paths]]

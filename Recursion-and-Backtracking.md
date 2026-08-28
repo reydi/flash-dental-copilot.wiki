@@ -38,5 +38,15 @@ Backtracking is exponential (**O(2ⁿ)** subsets, **O(n!)** permutations) — un
 
 "**All / every** subset / permutation / combination," "**generate**," "**find all paths**," "**does a valid arrangement exist**" → backtracking (choose / recurse / undo). If it asks for a **count** or an **optimum** instead of *all* of them, that's usually **[[Dynamic-Programming]]**, not enumeration.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Subsets** — all subsets of a set of distinct numbers.
+- **Permutations** — all orderings of distinct numbers.
+- **Combination Sum** — all combinations summing to a target (reuse allowed).
+- **Generate Parentheses** — all valid combinations of n pairs.
+- **Word Search** — does a word exist along a path in a grid? *(backtrack on the grid)* · **N-Queens** *(hard)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Dynamic-Programming]]

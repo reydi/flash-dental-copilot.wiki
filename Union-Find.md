@@ -47,5 +47,15 @@ BFS/DFS (**[[Graphs]]**) also find components — but Union-Find wins when edges
 
 "**Connected / same group**," "**number of components / provinces / circles**," "**redundant edge / cycle in undirected**," "**merge sets**" → Union-Find.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Number of Connected Components** — in an undirected graph.
+- **Number of Provinces** — groups of directly/indirectly connected cities.
+- **Redundant Connection** — the one edge that turns a tree into a graph with a cycle.
+- **Accounts Merge** — group emails that belong to the same person.
+- **Number of Islands II** — count regions as land is added **online**. *(the streaming case)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Tries]]

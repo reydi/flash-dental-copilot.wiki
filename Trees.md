@@ -57,5 +57,15 @@ A **binary search tree** keeps `left < node < right`, so search / insert / delet
 
 "**Tree / binary tree / BST**," "**traversal / level order**," "**depth / path / ancestor**" → DFS recursion (or BFS with a queue). For a BST, remember **in-order = sorted**.
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Maximum Depth of a Binary Tree** — the height.
+- **Level-Order Traversal** — values grouped by level (BFS).
+- **Validate a BST** — is it a valid binary search tree?
+- **Lowest Common Ancestor** — deepest node that is ancestor to both targets.
+- **Diameter of a Binary Tree** — longest path between any two nodes. *(post-order)*
+
 ---
 **map:** [[Algorithms]] · **→** [[Graphs]]

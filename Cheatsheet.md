@@ -100,5 +100,28 @@ flowchart TD
 
 > ⚠️ Clarify **constraints**, not new **features** — the product/architect reflex that expands scope reads as *can't-scope* in a coding round.
 
+## Practice — one signature problem per pattern
+
+A recognition drill: read the pattern, name a problem; or read a problem, name the pattern. Each links to its worked page.
+
+| Pattern | Problems that scream it |
+|---|---|
+| [[Hashing-and-Hash-Maps]] | Two Sum · Group Anagrams · Subarray Sum = K |
+| [[Two-Pointers-and-Sliding-Window]] | Valid Palindrome · Longest Substring w/o Repeats · Min Window Substring |
+| [[Linked-Lists]] | Reverse List · Detect Cycle · Merge Two Sorted |
+| [[Sorting-and-Binary-Search]] | Search Rotated Array · First & Last Position · Koko Eating Bananas |
+| [[Top-K-and-Heaps]] | K Most Frequent · Kth Largest · Merge k Lists · Median from Stream |
+| [[Stacks-and-Queues]] | Valid Parentheses · Daily Temperatures · Min Stack · Sliding Window Max |
+| [[Intervals]] | Merge Intervals · Insert Interval · Meeting Rooms II |
+| [[Trees]] | Max Depth · Validate BST · Level Order · Lowest Common Ancestor |
+| [[Graphs]] | Number of Islands · Course Schedule · Rotting Oranges · Word Ladder |
+| [[Recursion-and-Backtracking]] | Subsets · Permutations · Combination Sum · N-Queens |
+| [[Dynamic-Programming]] | Climbing Stairs · Coin Change · LIS · House Robber · Edit Distance |
+| [[Union-Find]] | Number of Provinces · Redundant Connection · Accounts Merge |
+| [[Tries]] | Implement Trie · Add & Search Word · Word Search II |
+| [[Dijkstra-and-Weighted-Shortest-Paths]] | Network Delay Time · Cheapest Flights w/ K Stops · Path with Min Effort |
+| [[Bit-Manipulation]] | Single Number · Counting Bits · Missing Number |
+| [[Range-Queries]] | Range Sum (Immutable) · Range Sum (Mutable) · Product Except Self |
+
 ---
 **map:** [[Algorithms]] · **full playbook:** the sidebar's *Algorithms* section

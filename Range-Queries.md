@@ -37,5 +37,15 @@ Both earn their `log n` the same way as everyone else — a **balanced binary st
 
 "**Sum / min / max of a range**," asked **many times**, especially **with updates in between** → prefix sum (static) or Fenwick / segment tree (dynamic).
 
+## Practice — spot the pattern
+
+Roughly easy → hard:
+
+- **Range Sum Query — Immutable** — many range sums, no updates. *(prefix sum)*
+- **Product of Array Except Self** — product of all others, no division. *(prefix/suffix)*
+- **Subarray Sum Equals K** — prefix sum meets a hash (see [[Hashing-and-Hash-Maps]]).
+- **Range Sum Query — Mutable** — sums with point updates. *(Fenwick / segment tree)*
+- **Range Minimum Query** — repeated min-of-range. *(segment tree)*
+
 ---
 **map:** [[Algorithms]]
