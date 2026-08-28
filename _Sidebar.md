@@ -12,6 +12,7 @@
   - 📓 [[Embeddings]]
   - 📓 [[Hybrid-Search-and-RRF]]
   - 📓 [[Reranking]]
+  - 📓 [[HNSW]]
 - [[Evaluation]] — proving it works (map)
   - 📓 [[Retrieval-Metrics]]
   - 📓 [[Threshold-Calibration]]

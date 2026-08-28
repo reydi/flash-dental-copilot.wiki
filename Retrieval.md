@@ -3,7 +3,7 @@
 How the fuzzy-text engine finds the right document, from the simplest baseline to the production shape. Each rung fixes a weakness of the one below.
 
 > 📓 **This page is the map.** Each rung has a *derive-it-and-code-it* page — worked examples + Ruby + the *why*:
-> **[[Foundations]]** → **[[BM25]]** → **[[Embeddings]]** → **[[Hybrid-Search-and-RRF]]** → **[[Reranking]]**.
+> **[[Foundations]]** → **[[BM25]]** → **[[Embeddings]]** → **[[Hybrid-Search-and-RRF]]** → **[[Reranking]]** → **[[HNSW]]**.
 
 ## 1. Lexical — match the words
 
@@ -40,7 +40,7 @@ So: **retrieve wide (~100) cheaply, rerank narrow (~10) precisely.** Usually the
 
 Brute-force cosine is O(n) per query — fine for thousands, fatal at millions.
 
-- **ANN / HNSW** — a navigable small-world graph you *walk* toward the nearest neighbours in ~O(log n), instead of comparing to every vector.
+- **ANN / HNSW** — a navigable small-world graph you *walk* toward the nearest neighbours in ~O(log n), instead of comparing to every vector. → **[[HNSW]]** derives it from scratch.
 - **Inverted index** (for BM25) — word → list of documents containing it, so you only score documents that share a query term.
 - **Metadata filtering** — restrict to a tenant / date / region before scoring.
 

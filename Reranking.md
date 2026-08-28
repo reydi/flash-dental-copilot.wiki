@@ -49,4 +49,4 @@ Prove each rung actually helped → [[Evaluation]].
 **Soundbite:** *"Bi-encoder retrieval is fast but coarse because query and doc are embedded separately. I retrieve ~100 cheaply, then a cross-encoder re-reads each pair together and reorders — that joint attention turns 'roughly relevant' into 'right answer at rank 1.' Biggest precision gain per unit effort."*
 
 ---
-**←** [[Hybrid-Search-and-RRF]] · **map:** [[Retrieval]]
+**←** [[Hybrid-Search-and-RRF]] · **map:** [[Retrieval]] · **→** [[HNSW]]
