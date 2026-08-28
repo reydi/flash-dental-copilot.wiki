@@ -4,6 +4,7 @@
 - [[Home]]
 - [[Architecture]]
 - [[FAQ]]
+- [[Deep-Dive-Questions]]
 
 **Deep dives**
 - [[Retrieval]]

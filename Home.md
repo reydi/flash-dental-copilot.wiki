@@ -11,6 +11,7 @@ The guiding principle:
 **Start here**
 - **[[Architecture]]** — how a raw document becomes an answer on screen (the two phases, the two engines).
 - **[[FAQ]]** — the technical decisions and trade-offs, answered head-on (retrieval · data · production · strategy).
+- **[[Deep-Dive-Questions]]** — the hardest conceptual AI/ML probes a reviewer fires, with model answers.
 
 **Deep dives**
 - **[[Retrieval]]** — the retrieval ladder: BM25 → embeddings → hybrid + RRF → reranking → HNSW.
