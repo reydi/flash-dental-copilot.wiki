@@ -38,7 +38,7 @@ Tick each off — if you can't say it in two sentences with one example, re-read
 - **Self-host vs managed** — decide **per component** (embeddings easy, OCR a trade, LLM hardest) by volume + residency + doc quality. → [[Production-and-Scale]]
 - **Security & isolation** — multi-tenancy (tenant-id filter at the data layer), **RBAC**, **PII/DLP** redaction, data residency, text-to-SQL as untrusted input. → [[Production-and-Scale]]
 - **Model landscape** — closed vs open-weight; selecting for a client; the **swappable seam** to stay fresh; **RAG vs fine-tuning** (facts→RAG, behaviour→fine-tune). → [[Model-Landscape]], [[FAQ]]
-- **CS foundations** (for the coding round) — **hash-map** O(1) lookup & how RAM makes it O(1); **Big-O** & the **logarithm** intuition (halvings to 1); **top-k frequent** (count → sort D log D → take k); two-pointer; dummy-head linked list. → [[Glossary]]
+- **CS foundations** (for the coding round) — **Big-O** & the **logarithm** (halvings to 1); **hash-map** O(1) & how RAM makes it O(1); **two pointers / sliding window**; **linked lists** (dummy head, fast/slow); **binary search**; **top-k frequent** (count → sort `d log d` → take k, or an O(d log k) heap). → full module: **[[Algorithms]]**
 
 ## Pages
 
@@ -66,6 +66,10 @@ Tick each off — if you can't say it in two sentences with one example, re-read
 - **[[Model-Landscape]]** — closed vs open models, and how to *select* for a client's constraints.
 - **[[GCP-AI-Stack]]** — which Google Cloud service does what (Vertex · Document AI · Gemini · Vector Search · BigQuery).
 - **[[MLOps-and-LLMOps]]** — running AI systems in production: the lifecycle, evals, drift, observability.
+
+**Algorithms (coding interview)**
+- **[[Algorithms]]** — the coding-round playbook: pattern-picker, complexity cheat-sheet, and how to *run* the interview.
+  - 📓 *derive-it:* [[Complexity]] · [[Hashing-and-Hash-Maps]] · [[Two-Pointers-and-Sliding-Window]] · [[Linked-Lists]] · [[Sorting-and-Binary-Search]] · [[Top-K-and-Heaps]]
 
 **Reference**
 - **[[Glossary]]** — every concept in one place.

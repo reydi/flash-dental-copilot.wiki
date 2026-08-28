@@ -36,5 +36,14 @@
 - [[GCP-AI-Stack]]
 - [[MLOps-and-LLMOps]]
 
+**Algorithms (coding interview)**
+- [[Algorithms]] — the playbook (map)
+  - 📓 [[Complexity]]
+  - 📓 [[Hashing-and-Hash-Maps]]
+  - 📓 [[Two-Pointers-and-Sliding-Window]]
+  - 📓 [[Linked-Lists]]
+  - 📓 [[Sorting-and-Binary-Search]]
+  - 📓 [[Top-K-and-Heaps]]
+
 **Reference**
 - [[Glossary]]
