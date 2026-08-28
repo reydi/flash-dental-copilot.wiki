@@ -3,7 +3,7 @@
 The map for the coding round (Airwallex Stage 1). Not a CS course — the **handful of patterns** that solve most interview problems, plus how to *run* the interview so the right pattern shows up. Terse one-liners live in **[[Glossary]]** ("Computer-science foundations"); the *derive-it-and-code-it* pages (Ruby) are below.
 
 > 📓 Each pattern has a worked page — Ruby + complexity + when to reach for it:
-> **[[Complexity]]** → **[[Hashing-and-Hash-Maps]]** → **[[Two-Pointers-and-Sliding-Window]]** → **[[Linked-Lists]]** → **[[Sorting-and-Binary-Search]]** → **[[Top-K-and-Heaps]]**.
+> **[[Complexity]]** → **[[Hashing-and-Hash-Maps]]** → **[[Two-Pointers-and-Sliding-Window]]** → **[[Linked-Lists]]** → **[[Sorting-and-Binary-Search]]** → **[[Top-K-and-Heaps]]** → **[[Stacks-and-Queues]]** → **[[Intervals]]** → **[[Trees]]** → **[[Graphs]]** → **[[Recursion-and-Backtracking]]** → **[[Dynamic-Programming]]**.
 
 ## How to run a coding interview
 
@@ -27,6 +27,13 @@ The pattern matters less than the process. Five beats:
 | "reverse / nth from end / cycle / merge lists" | **dummy head + fast/slow** | [[Linked-Lists]] |
 | "find in sorted / first that satisfies" | **binary search** | [[Sorting-and-Binary-Search]] |
 | "top-k / k most frequent / k closest" | **heap or partial sort** | [[Top-K-and-Heaps]] |
+| "valid parens / next greater / undo" | **stack** (monotonic) | [[Stacks-and-Queues]] |
+| "level order / fewest steps (unweighted)" | **queue / BFS** | [[Stacks-and-Queues]] |
+| "overlap / merge ranges / meeting rooms" | **sort intervals + sweep** | [[Intervals]] |
+| "tree / BST / traversal / depth / path" | **DFS recursion or BFS** | [[Trees]] |
+| "graph / grid / islands / dependencies / reach" | **BFS or DFS + visited** | [[Graphs]] |
+| "all subsets / permutations / combinations" | **backtracking** | [[Recursion-and-Backtracking]] |
+| "count ways / min-max, overlapping subproblems" | **dynamic programming** | [[Dynamic-Programming]] |
 
 ## Complexity cheat-sheet
 
@@ -37,6 +44,8 @@ The pattern matters less than the process. Five beats:
 | O(n) | linear | one scan |
 | O(n log n) | linearithmic | a good sort |
 | O(n²) | quadratic | nested loop |
+| O(V + E) | graph traversal | BFS / DFS |
+| O(2ⁿ) · O(n!) | exponential | subsets / permutations |
 
 See **[[Complexity]]** for *why* each — and **[[Latency-and-Scale]]** for the same O(log n) living inside the copilot's retrieval.
 

@@ -69,7 +69,8 @@ Tick each off — if you can't say it in two sentences with one example, re-read
 
 **Algorithms (coding interview)**
 - **[[Algorithms]]** — the coding-round playbook: pattern-picker, complexity cheat-sheet, and how to *run* the interview.
-  - 📓 *derive-it:* [[Complexity]] · [[Hashing-and-Hash-Maps]] · [[Two-Pointers-and-Sliding-Window]] · [[Linked-Lists]] · [[Sorting-and-Binary-Search]] · [[Top-K-and-Heaps]]
+  - 📓 *foundations:* [[Complexity]] · [[Hashing-and-Hash-Maps]] · [[Two-Pointers-and-Sliding-Window]] · [[Linked-Lists]] · [[Sorting-and-Binary-Search]] · [[Top-K-and-Heaps]]
+  - 📓 *structures & techniques:* [[Stacks-and-Queues]] · [[Intervals]] · [[Trees]] · [[Graphs]] · [[Recursion-and-Backtracking]] · [[Dynamic-Programming]]
 
 **Reference**
 - **[[Glossary]]** — every concept in one place.

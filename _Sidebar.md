@@ -44,6 +44,12 @@
   - 📓 [[Linked-Lists]]
   - 📓 [[Sorting-and-Binary-Search]]
   - 📓 [[Top-K-and-Heaps]]
+  - 📓 [[Stacks-and-Queues]]
+  - 📓 [[Intervals]]
+  - 📓 [[Trees]]
+  - 📓 [[Graphs]]
+  - 📓 [[Recursion-and-Backtracking]]
+  - 📓 [[Dynamic-Programming]]
 
 **Reference**
 - [[Glossary]]

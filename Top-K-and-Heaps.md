@@ -39,4 +39,4 @@ A binary heap is an array where every parent ≤ its children (min-heap). `push`
 "**k most / least**," "**k closest**," "**top k**," "**k largest in a stream**" → count-then-heap (or count-then-partial-sort). State **O(n + d log d)** first, then offer the **O(d log k)** heap refinement — naming both is the senior signal.
 
 ---
-**map:** [[Algorithms]]
+**map:** [[Algorithms]] · **→** [[Stacks-and-Queues]]
