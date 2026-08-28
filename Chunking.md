@@ -10,6 +10,10 @@ Retrieval doesn't return *documents*, it returns **chunks** — and the chunk bo
 
 ## How big, and where to cut
 
+Two failure modes pull in opposite directions:
+- **Too big** → the embedding blurs (one relevant sentence diluted by 500 others) and you burn tokens.
+- **Too small** → the fact is **severed from its context**. A chunk reading `"replace it every service"` is useless — replace *what*? Its subject was in the previous sentence.
+
 | Document | Chunk | Why |
 |---|---|---|
 | service-log entry | **one chunk** | already atomic — one job, one record |
@@ -17,7 +21,7 @@ Retrieval doesn't return *documents*, it returns **chunks** — and the chunk bo
 | spreadsheet | **one row (or group) per chunk** | a row is a self-contained fact |
 
 Two knobs:
-- **Boundary** — prefer *semantic* cuts (headings, blank lines) over blind every-N-tokens, so you don't slice mid-sentence.
+- **Boundary** — prefer *semantic* cuts (headings, blank lines) over blind every-N-tokens, so you don't slice mid-sentence. The production default is **recursive splitting**: cut on the biggest natural boundary (paragraphs); if a piece is still over the size cap, cut it on the next (sentences), then words — so chunks stay as *whole* as possible under the limit.
 - **Overlap** — repeat ~1–2 sentences across each seam, so a fact that straddles the boundary still appears **whole** in at least one chunk.
 
 ```
@@ -30,6 +34,8 @@ manual §3  "...check the hydraulic seal          chunk A ┐
 ## Carry metadata on every chunk
 
 Each chunk travels with **source, serial, date, region** — used for **filtered retrieval** (restrict by tenant / date *before* scoring, see **[[Latency-and-Scale]]**) and for **citation** (every answer names its source). No metadata → no filter, no provenance.
+
+**Concrete here:** the `manual_DC-300_suction` doc — *"recurring failure is usually a clogged filter; check and replace the filter every service"* — must stay in **one chunk**. Split the symptom from the fix and a query about *"recurring suction failure"* retrieves half an answer.
 
 **The trade-off:** chunks too big = blurry embeddings + wasted tokens; too small = facts severed from their context. Tune it against the eval set (**[[Retrieval-Metrics]]**), like every other retrieval knob.
 

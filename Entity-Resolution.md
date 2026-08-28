@@ -18,6 +18,10 @@ cosine ≥ 0.92? ──yes──►  same entity
    └──────────────────►  new entity
 ```
 
+## Blocking — why tier 2 doesn't blow up to O(N²)
+
+A new record could duplicate *any* existing one, so comparing it to all N is O(N) per record — **O(N²) for a batch**, fatal at scale. **Blocking** first buckets records by a cheap coarse key (first few characters, a phonetic code, or the **ANN nearest-neighbors via embeddings** — [[HNSW]]), then runs the expensive fuzzy scoring **only within each small bucket**. It's the *same* **retrieve-wide-then-score-narrow** shape as [[Reranking]]: a cheap filter proposes a handful of candidates; an expensive scorer decides among them.
+
 ## Idempotent upsert — re-ingest can't duplicate
 
 Write with a **MERGE** on the canonical key, so running the same document twice **overwrites, never appends**:
