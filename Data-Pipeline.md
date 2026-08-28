@@ -2,6 +2,9 @@
 
 The **write path**: how messy documents become clean, deduplicated, searchable-and-computable data. This runs offline, on its own schedule — separate from the read-only serving.
 
+> 📓 **This page is the map.** Each stage has a *derive-it-and-code-it* page — worked examples + code + the *why*:
+> **[[OCR-and-Extraction]]** → **[[Chunking]]** → **[[Entity-Resolution]]**.
+
 ## The ingest flow
 
 ```

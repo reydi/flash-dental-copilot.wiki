@@ -2,6 +2,9 @@
 
 What it takes to run this for real — latency, cost, scale, isolation, security, and observability.
 
+> 📓 **This page is the map.** Three concerns get a *derive-it-and-code-it* page — worked examples + the *why*:
+> **[[Cost-Model]]** → **[[Latency-and-Scale]]** → **[[Security-and-Isolation]]**.
+
 ## Latency budget (sub-second)
 
 All heavy work is **offline** in the ingest path (OCR, embedding, indexing). At serve time:

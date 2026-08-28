@@ -2,6 +2,9 @@
 
 The difference between "it feels better" and "recall@5 went from 0.90 to 0.96." Being able to *prove* quality — and prove that a change helped — is the single strongest credibility signal in a RAG system.
 
+> 📓 **This page is the map.** Two steps get a *derive-it-and-code-it* page — worked examples + code + the *why*:
+> **[[Retrieval-Metrics]]** (recall@k · MRR · nDCG) → **[[Threshold-Calibration]]** (the abstain sweep).
+
 ## The labeled test set
 
 A set of questions paired with their **known-correct** documents — and critically, **both** kinds:

@@ -12,9 +12,17 @@
   - 📓 [[Embeddings]]
   - 📓 [[Hybrid-Search-and-RRF]]
   - 📓 [[Reranking]]
-- [[Evaluation]]
-- [[Data-Pipeline]]
-- [[Production-and-Scale]]
+- [[Evaluation]] — proving it works (map)
+  - 📓 [[Retrieval-Metrics]]
+  - 📓 [[Threshold-Calibration]]
+- [[Data-Pipeline]] — ingestion (map)
+  - 📓 [[OCR-and-Extraction]]
+  - 📓 [[Chunking]]
+  - 📓 [[Entity-Resolution]]
+- [[Production-and-Scale]] — running it for real (map)
+  - 📓 [[Cost-Model]]
+  - 📓 [[Latency-and-Scale]]
+  - 📓 [[Security-and-Isolation]]
 
 **Landscape & future**
 - [[Roadmap]]

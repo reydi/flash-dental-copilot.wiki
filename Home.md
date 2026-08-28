@@ -48,9 +48,13 @@ Tick each off — if you can't say it in two sentences with one example, re-read
 
 **Deep dives**
 - **[[Retrieval]]** — the retrieval ladder: BM25 → embeddings → hybrid + RRF → reranking → HNSW.
+  - 📓 *derive-it:* [[Foundations]] · [[BM25]] · [[Embeddings]] · [[Hybrid-Search-and-RRF]] · [[Reranking]]
 - **[[Evaluation]]** — how we *prove* it works: labeled sets, recall@k / nDCG, threshold calibration.
+  - 📓 *derive-it:* [[Retrieval-Metrics]] · [[Threshold-Calibration]]
 - **[[Data-Pipeline]]** — ingestion & entity resolution: OCR → two outputs, dedup, provenance.
+  - 📓 *derive-it:* [[OCR-and-Extraction]] · [[Chunking]] · [[Entity-Resolution]]
 - **[[Production-and-Scale]]** — latency, cost, scaling, multi-tenancy, security, data residency.
+  - 📓 *derive-it:* [[Cost-Model]] · [[Latency-and-Scale]] · [[Security-and-Isolation]]
 
 **Landscape & future**
 - **[[Roadmap]]** — what we'd add as it scales, and *why not now* (each upgrade behind a trigger).
